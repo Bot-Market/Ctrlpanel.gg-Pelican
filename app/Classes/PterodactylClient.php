@@ -66,13 +66,13 @@ class PterodactylClient
      */
     private function getException(string $message = '', ?int $status = null): HttpException|Exception
     {
-        Log::Error('PterodactylClient: ' . $message);
+        Log::Error('PelicanClient: ' . $message);
         if ($status == 404) {
             return new HttpException(404,'Resource Pelican not exist on Pelican - ' . $message . ' Was a Server deleted from Pelican but not from the Panel? Have an Admin Remove it from the Panel');
         }
 
         if ($status == 403) {
-            return new HttpException(403, 'No permission on pterodactyl, check Pelican token and permissions - ' . $message);
+            return new HttpException(403, 'No permission on pelican, check Pelican token and permissions - ' . $message);
         }
 
         if ($status == 401) {

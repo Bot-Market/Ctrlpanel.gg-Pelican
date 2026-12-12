@@ -230,7 +230,7 @@ class UserController extends Controller
 
         if (isset($this->pterodactyl->getUser($request->input('pterodactyl_id'))['errors'])) {
             throw ValidationException::withMessages([
-                'pterodactyl_id' => [__("User does not exists on pterodactyl's panel")],
+                'pterodactyl_id' => [__("User does not exists on pelican's panel")],
             ]);
         }
 
@@ -279,8 +279,6 @@ class UserController extends Controller
                 $pteroData = array_filter([
                     "email" => $user->email,
                     "username" => $user->name,
-                    "first_name" => $user->name,
-                    "last_name" => $user->name,
                     "language" => "en",
                     "password" => $request->filled('new_password') ? $request->input('new_password') : null
                 ]);
@@ -289,7 +287,7 @@ class UserController extends Controller
             } catch (Exception $e) {
                 Log::error($e->getMessage());
 
-                return redirect()->back()->with('error', __('User updated, but failed to update on pterodactyl: ' . $e->getMessage()));
+                return redirect()->back()->with('error', __('User updated, but failed to update on pelican: ' . $e->getMessage()));
             }
         }
 
