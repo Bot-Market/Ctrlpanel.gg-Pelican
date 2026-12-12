@@ -334,29 +334,42 @@ class PterodactylClient
      * @throws HttpException
      * @return \Illuminate\Http\Client\Response
      */
-    public function updateUser(int $pterodactylId, array $data)
-    {
-        try {
-            $response = $this->application->patch("application/users/{$pterodactylId}", $data);
-        } catch (Exception $e) {
-            throw self::getException($e->getMessage());
-        }
+public function updateUser(int $pterodactylId, array $data)
+{
+    Log::error('Pelican updateUser: STEP 1 - Function called');
 
-        Log::error('Pelican updateUser debug', [
-            'status' => $response->status(),
-            'body' => $response->body(),
-            'headers' => $response->headers(),
+    try {
+        Log::error('Pelican updateUser: STEP 2 - Before PATCH', [
+            'url' => "application/users/{$pterodactylId}",
+            'data' => $data,
         ]);
 
-        if ($response->failed()) {
-            throw self::getException(
-                'Failed to update user on Pelican - ' . $response->body(),
-                $response->status()
-            );
-        }
+        $response = $this->application->patch("application/users/{$pterodactylId}", $data);
 
-        return $response;
+        Log::error('Pelican updateUser: STEP 3 - After PATCH', [
+            'status' => $response->status(),
+            'body' => $response->body(),
+        ]);
+    } catch (\Throwable $e) {
+        Log::error('Pelican updateUser: EXCEPTION', [
+            'class' => get_class($e),
+            'message' => $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine(),
+        ]);
+
+        throw self::getException($e->getMessage());
     }
+
+    if ($response->failed()) {
+        throw self::getException(
+            'Failed to update user on Pelican - ' . $response->body(),
+            $response->status()
+        );
+    }
+
+    return $response;
+}
 
     /**
      * Get serverAttributes by Pelican id
