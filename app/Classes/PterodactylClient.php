@@ -339,15 +339,20 @@ class PterodactylClient
         try {
             $response = $this->application->patch("application/users/{$pterodactylId}", $data);
         } catch (Exception $e) {
-            Log::error('Pelican updateUser failed', [
-                'status' => $response->status(),
-                'body' => $response->body(),
-                'headers' => $response->headers(),
-            ]);
             throw self::getException($e->getMessage());
         }
+
+        Log::error('Pelican updateUser debug', [
+            'status' => $response->status(),
+            'body' => $response->body(),
+            'headers' => $response->headers(),
+        ]);
+
         if ($response->failed()) {
-            throw self::getException('Failed to update user on Pelican - ', $response->status());
+            throw self::getException(
+                'Failed to update user on Pelican - ' . $response->body(),
+                $response->status()
+            );
         }
 
         return $response;
